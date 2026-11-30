@@ -1,7 +1,7 @@
-{} (:calcit-version |0.49.0) (:version |0.0.4)
+{} (:calcit-version |0.52.0) (:version |0.0.4)
   :dependencies $ {}
-    |Phlox-GL/phlox |0.13.2
-    |Respo/respo-ui.calcit |0.16.7
-    |Respo/respo.calcit |0.20.1
-    |mvc-works/pointed-prompt |0.0.35
-    |calcit-lang/js-ffi |0.2.26
+    |Phlox-GL/phlox |0.13.3
+    |Respo/respo-ui.calcit |0.16.9
+    |Respo/respo.calcit |0.20.3
+    |mvc-works/pointed-prompt |0.0.37
+    |calcit-lang/js-ffi |0.2.29
