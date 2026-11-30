@@ -26,7 +26,7 @@ VITE_BASE_URL=./ yarn build
 
 `yarn dev` 编译一次再启动 Vite；另开终端运行 `calcit -w` 进行实时编译，无需 concurrently。`?size=6` 用于小网格浏览，缺少 size 时仍为 60，已有查询值仍按 parseInt 读取。
 
-0.38.0 候选通过全部 194 个定义、40 个应用定义、完整 strict、原弃用调用检查和前端构建。Chrome 使用本地字体替身，在 `?size=6` 验证随机规则、随机网格、全暗网格、提交合成的 512 位规则和刷新恢复。连续更新后测得按钮文字仍有实际像素。更早版本观察到的显示差异继续由 [Phlox #71](https://github.com/Phlox-GL/phlox/issues/71) 跟踪。
+0.38.0 候选通过全部 194 个定义、40 个应用定义、完整 strict、原弃用调用检查和前端构建。Chrome 使用本地字体替身，在 `?size=6` 验证随机规则、随机网格、全暗网格、提交合成的 512 位规则；刷新会回到初始状态，当前不会自动保存规则。连续更新后测得按钮文字仍有实际像素。更早版本观察到的显示差异继续由 [Phlox #71](https://github.com/Phlox-GL/phlox/issues/71) 跟踪。
 
 仅维护 `calcit.cirru` / `deps.cirru`，继续禁止 compact/package 回流。原 CI 的全部定义、公开 namespace、完整 strict 和弃用调用门禁保持；未放宽类型或增加 checker。
 
