@@ -7,9 +7,9 @@ Demo http://repo.memkits.org/random-lives/?size=60
 
 ### 使用者影响
 
-本地开发使用正式 Calcit 和 `@calcit/procs` **0.52.0**。请重新安装依赖、构建并刷新。512 位规则、网格环绕、400ms 更新和原前端地址保持原行为。
+本地开发使用正式 Calcit 和 `@calcit/procs` **0.53.0**。请重新安装依赖、构建并刷新。512 位规则、网格环绕、400ms 更新和原前端地址保持原行为。
 
-正式依赖为 Phlox 0.13.3、Respo 0.20.3、UI 0.16.9、Pointed Prompt 0.0.37、JS FFI 0.2.29，传递依赖为 Touch Control 0.0.50 和 Router 0.12.21。模拟循环、画布按钮和规则提交直接派发具名 `Op`。两种字体继续等待加载，加载过程使用 Phlox 的字体接口。
+正式依赖为 Phlox 0.13.4、Respo 0.20.5、UI 0.16.11、Pointed Prompt 0.0.38、JS FFI 0.2.31，传递依赖为 Touch Control 0.0.51 和 Router 0.12.23。模拟循环、画布按钮和规则提交直接派发具名 `Op`。两种字体继续等待加载，加载过程使用 Phlox 的字体接口。
 
 ### 开发与验证
 
@@ -26,7 +26,7 @@ VITE_BASE_URL=./ yarn build
 
 `yarn dev` 编译一次再启动 Vite；另开终端运行 `calcit -w` 进行实时编译，无需 concurrently。`?size=6` 用于小网格浏览，缺少 size 时仍为 60，已有查询值仍按 parseInt 读取。
 
-0.38.0 候选通过全部 194 个定义、40 个应用定义、完整 strict、原弃用调用检查和前端构建。Chrome 使用本地字体替身，在 `?size=6` 验证随机规则、随机网格、全暗网格、提交合成的 512 位规则和刷新恢复。连续更新后测得按钮文字仍有实际像素。更早版本观察到的显示差异继续由 [Phlox #71](https://github.com/Phlox-GL/phlox/issues/71) 跟踪。
+0.38.0 候选通过全部 194 个定义、40 个应用定义、完整 strict、原弃用调用检查和前端构建。Chrome 使用本地字体替身，在 `?size=6` 验证随机规则、随机网格、全暗网格、提交合成的 512 位规则；刷新会回到初始状态，当前不会自动保存规则。连续更新后测得按钮文字仍有实际像素。更早版本观察到的显示差异继续由 [Phlox #71](https://github.com/Phlox-GL/phlox/issues/71) 跟踪。
 
 仅维护 `calcit.cirru` / `deps.cirru`，继续禁止 compact/package 回流。原 CI 的全部定义、公开 namespace、完整 strict 和弃用调用门禁保持；未放宽类型或增加 checker。
 
