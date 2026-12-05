@@ -7,7 +7,7 @@ Demo http://repo.memkits.org/random-lives/?size=60
 
 ### 使用者影响
 
-本地开发使用正式 Calcit 和 `@calcit/procs` **0.53.0**。请重新安装依赖、构建并刷新。512 位规则、网格环绕、400ms 更新和原前端地址保持原行为。
+本地开发使用正式 Calcit 和 `@calcit/procs` **0.60.1**。请重新安装依赖、构建并刷新。512 位规则、网格环绕、400ms 更新和原前端地址保持原行为。
 
 正式依赖为 Phlox 0.13.4、Respo 0.20.5、UI 0.16.11、Pointed Prompt 0.0.38、JS FFI 0.2.31，传递依赖为 Touch Control 0.0.51 和 Router 0.12.23。模拟循环、画布按钮和规则提交直接派发具名 `Op`。两种字体继续等待加载，加载过程使用 Phlox 的字体接口。
 
