@@ -17,9 +17,9 @@
         'detect-dev?! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn detect-dev?! ()
             cond
-                exists? js/window
+                calcit.js/exists? js/window
                 , true
-              (exists? js/process)
+              (calcit.js/exists? js/process)
                 not= |true $ .unwrap-or (get-env |release) |false
               true true
           :examples $ []
@@ -333,10 +333,10 @@
         'load-global-fonts $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn load-global-fonts ()
             let
-                font-j $ ffi-load-font $ new FontFaceObserver "|Josefin Sans"
-                font-h $ ffi-load-font $ new FontFaceObserver |Hind
+                font-j $ ffi-load-font $ calcit.js/new FontFaceObserver "|Josefin Sans"
+                font-h $ ffi-load-font $ calcit.js/new FontFaceObserver |Hind
               js-cast
-                js/Promise.all $ to-js-data $ [] font-j font-h
+                js/Promise.all $ calcit.js/to-js-data $ [] font-j font-h
                 , 'phlox.core/PromiseHost
           :examples $ []
           :schema $ quote $ Fn (-> phlox.core/PromiseHost) (:features :js-ffi)
