@@ -71,42 +71,56 @@
           :schema $ quote UnionDef
         'button-of-dark $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def button-of-dark
-            comp-button $ {} (:text "|Dark Grids")
-              :position $ [] 10 220
-              :on $ {} $ :pointertap
-                fn (e d!)
-                  d! $ schema/Op :set-grid $ generate-dark-grid!
+            comp-button $ assert-type
+              {} (:text "|Dark Grids")
+                :position $ [] 10 220
+                :on $ {} $ :pointertap
+                  fn (e d!)
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    d! $ phlox.schema/PhloxOp :op :dark-grid None
+              Map Tag phlox.schema/PhloxPropValue
           :examples $ []
           :schema $ quote phlox.schema/PhloxElement
         'button-of-generate $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def button-of-generate
-            comp-button $ {} (:text "|Random Rule")
-              :position $ [] 10 80
-              :on $ {} $ :pointertap
-                fn (e d!)
-                  d! $ schema/Op :set-rule $ generate-rule!
+            comp-button $ assert-type
+              {} (:text "|Random Rule")
+                :position $ [] 10 80
+                :on $ {} $ :pointertap
+                  fn (e d!)
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    d! $ phlox.schema/PhloxOp :op :random-rule None
+              Map Tag phlox.schema/PhloxPropValue
           :examples $ []
           :schema $ quote phlox.schema/PhloxElement
         'button-of-random $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def button-of-random
-            comp-button $ {} (:text "|Random Grids")
-              :position $ [] 10 180
-              :on $ {} $ :pointertap
-                fn (e d!)
-                  d! $ schema/Op :set-grid $ generate-grid!
+            comp-button $ assert-type
+              {} (:text "|Random Grids")
+                :position $ [] 10 180
+                :on $ {} $ :pointertap
+                  fn (e d!)
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    d! $ phlox.schema/PhloxOp :op :random-grid None
+              Map Tag phlox.schema/PhloxPropValue
           :examples $ []
           :schema $ quote phlox.schema/PhloxElement
         'button-of-rule $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def button-of-rule
-            comp-button $ {} (:text "|Load rule")
-              :position $ [] 10 38
-              :on $ {} $ :pointertap
-                fn (e d!)
-                  request-text! e
-                    {} $ :textarea? true
-                    fn (code)
-                      d! $ schema/Op :set-rule $ parse-rule code
-                      , &unit
+            comp-button $ assert-type
+              {} (:text "|Load rule")
+                :position $ [] 10 38
+                :on $ {} $ :pointertap
+                  fn (e d!)
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    request-text! e
+                      assert-type
+                        {} $ :textarea? true
+                        Map Tag phlox.schema/PhloxPropValue
+                      fn (code)
+                        d! $ phlox.schema/PhloxOp :op :set-rule-code $ Some code
+                        , &unit
+              Map Tag phlox.schema/PhloxPropValue
           :examples $ []
           :schema $ quote phlox.schema/PhloxElement
         'cached-rule-text! $ %{} 'CodeEntry (:doc |)
@@ -301,6 +315,25 @@
             , &unit
           :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :state)
+        'dispatch-phlox! $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn dispatch-phlox! (op)
+            match op
+              (:op tag payload)
+                match tag
+                  :dark-grid $ dispatch! $ schema/Op :set-grid (app.container/generate-dark-grid!)
+                  :random-rule $ dispatch! $ schema/Op :set-rule (app.container/generate-rule!)
+                  :random-grid $ dispatch! $ schema/Op :set-grid (app.container/generate-grid!)
+                  :set-rule-code $ match payload
+                    (:some v)
+                      match v
+                        (String code)
+                          dispatch! $ schema/Op :set-rule $ app.container/parse-rule code
+                        _ &unit
+                    (:none) &unit
+                  _ &unit
+              (:states _ _) &unit
+          :examples $ []
+          :schema $ quote $ Fn phlox.schema/PhloxOp (-> Unit) (:features :io :state)
         'iterate-next-cell $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn iterate-next-cell (i j grid rule)
             let
@@ -354,10 +387,11 @@
           :code $ quote $ defn main! ()
             .!then (load-global-fonts)
               fn (fonts)
-                render! (comp-container @*store) dispatch! $ {}
+                hint-fn $ Fn JsObject (-> Unit) (:features :io :js-ffi :state)
+                render! (comp-container @*store) dispatch-phlox! $ {}
                 , &unit
             add-watch! *store :change $ fn (store prev)
-              render! (comp-container @*store) dispatch! $ {}
+              render! (comp-container @*store) dispatch-phlox! $ {}
               , &unit
             reset! *loop $ browser/set-interval! loop-trigger! $ :interval grid-settings
             println "|App Started"
@@ -367,12 +401,12 @@
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! () (remove-watch! *store :change)
             add-watch! *store :change $ fn (store prev)
-              render! (comp-container @*store) dispatch! $ {}
+              render! (comp-container @*store) dispatch-phlox! $ {}
               , &unit
             browser/clear-interval! @*loop
             reset! *loop $ browser/set-interval! loop-trigger! $ :interval grid-settings
             println "|Code updated"
-            render! (comp-container @*store) dispatch! $ {} $ :swap? true
+            render! (comp-container @*store) dispatch-phlox! $ {} $ :swap? true
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
